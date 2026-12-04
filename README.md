@@ -1,7 +1,7 @@
 # EXPERIMENT--04-INTERFACING-AN16X2-LCD-DISPLAY-WITH-ARM AND DISPLAY STRING
-## Name :
-## Roll no :
-## Date of Experiment :
+## Name : YUVASHREE R
+## Roll no : 212224040378
+## Date of Experiment :27-11-2026
 ## Aim: To Interface a 16X2 LCD display to ARM controller  , and simulate it in Proteus 
 ## Components required: STM32 CUBE IDE, Proteus 8 simulator .
 ## Theory 
@@ -174,17 +174,46 @@ https://engineeringxpert.com/wp-content/uploads/2022/04/26.png
 
 
 ## STM 32 CUBE PROGRAM :
+#include "main.h" #include "lcd.h"
 
+Lcd_PortType ports[] = {GPIOA,GPIOA,GPIOA,GPIOA}; Lcd_PinType pins[] = {GPIO_PIN_3,GPIO_PIN_2,GPIO_PIN_1,GPIO_PIN_0}; Lcd_HandleTypeDef lcd;
+
+void SystemClock_Config(void); static void MX_GPIO_Init(void);
+
+void lcd_display(void);
+
+int main(void) {
+
+HAL_Init();
+
+SystemClock_Config();
+
+MX_GPIO_Init(); lcd = Lcd_create(ports,pins,GPIOB,GPIO_PIN_0,GPIOB,GPIO_PIN_1,LCD_4_BIT_MODE);
+
+while (1) {
+
+lcd_display();
+} } void lcd_display(){
+
+  Lcd_cursor(&lcd,0,1);
+  Lcd_string(&lcd,"SHARUKESH.S \n");
+  Lcd_cursor(&lcd,1,1);
+  Lcd_string(&lcd,"212224220095\n");
+}
 
 
 
 ## Output screen shots of proteus  :
+<img width="1774" height="919" alt="image" src="https://github.com/user-attachments/assets/9f746c8d-2b53-4360-970a-cddf5b388c2b" />
+<img width="1537" height="1023" alt="output lcd" src="https://github.com/user-attachments/assets/4b17c4be-1db6-44cd-8724-c721b7315d4c" />
+
  
  
  ## CIRCUIT DIAGRAM (EXPORT THE GRAPHICS TO PDF AND ADD THE SCREEN SHOT HERE): 
+ <img width="1507" height="1044" alt="lcd" src="https://github.com/user-attachments/assets/9f97d47d-2bdc-4992-bbc5-1b2553d7936f" />
+
  
  
 ## Result :
 Interfacing a lcd display with ARM microcontroller are simulated in proteus and the results are verified.
-
 
